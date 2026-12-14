@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://so1ueb2n5uav"]
+
+[ext_resource type="Script" uid="uid://d1of7uousnj3s" path="res://mob_spawn.gd" id="1_l0pte"]
+
+[node name="MobSpawn" type="Node2D" unique_id=57045933]
+script = ExtResource("1_l0pte")
+
+[node name="FigureTimer" type="Timer" parent="." unique_id=2080516008]
+wait_time = 30.0
+
+[node name="PopUpTimer" type="Timer" parent="." unique_id=1666752626]
+wait_time = 10.0
+
+[node name="PopUpBuffer" type="Timer" parent="." unique_id=1118396930]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="FigureTimer" to="." method="_on_figure_timer_timeout"]
+[connection signal="timeout" from="PopUpTimer" to="." method="_on_pop_up_timer_timeout"]
+[connection signal="timeout" from="PopUpBuffer" to="." method="_on_pop_up_buffer_timeout"]

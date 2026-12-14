@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://btqb4vdwpyat8"]
+
+[ext_resource type="Script" uid="uid://cj3x0rsijlajc" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://clikc1h6yiijw" path="res://room.tscn" id="2_7jktm"]
+[ext_resource type="PackedScene" uid="uid://csq6kdven1cnm" path="res://typing.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://d3pcis46fg5fk" path="res://menus.tscn" id="2_ryrav"]
+[ext_resource type="PackedScene" uid="uid://dnvxkeu25ryfo" path="res://time.tscn" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://b6ca41wpgr07y" path="res://alarm.tscn" id="3_j5wjh"]
+[ext_resource type="PackedScene" uid="uid://dimbip2vn0g6n" path="res://energy.tscn" id="4_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://so1ueb2n5uav" path="res://mob_spawn.tscn" id="7_j5wjh"]
+[ext_resource type="AudioStream" uid="uid://dd5lowa261a4i" path="res://ribhavagrawal-dark-descent-dark-ambience-230662.mp3" id="9_vef74"]
+
+[node name="Game" type="Node2D" unique_id=847326229]
+script = ExtResource("1_80nbo")
+
+[node name="Room" parent="." unique_id=1082872692 instance=ExtResource("2_7jktm")]
+
+[node name="Alarm" parent="." unique_id=712715538 instance=ExtResource("3_j5wjh")]
+position = Vector2(304, 360)
+
+[node name="Typing" parent="." unique_id=1773745523 instance=ExtResource("2_e2o6t")]
+position = Vector2(1952, 0)
+
+[node name="Menus" parent="." unique_id=1747083205 instance=ExtResource("2_ryrav")]
+
+[node name="NightTime" parent="." unique_id=1795606429 instance=ExtResource("3_feb5d")]
+
+[node name="Energy" parent="." unique_id=1406194424 instance=ExtResource("4_fc0e3")]
+
+[node name="MobSpawn" parent="." unique_id=57045933 instance=ExtResource("7_j5wjh")]
+
+[node name="RibhavagrawalDarkDescentDarkAmbience230662" type="AudioStreamPlayer" parent="." unique_id=828814572]
+stream = ExtResource("9_vef74")
+volume_db = -30.0
+autoplay = true
+parameters/looping = true

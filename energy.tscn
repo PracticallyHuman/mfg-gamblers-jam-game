@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://dimbip2vn0g6n"]
+
+[ext_resource type="Script" uid="uid://ui4p2amp4o30" path="res://energy.gd" id="1_ql0ev"]
+[ext_resource type="FontFile" uid="uid://bwrls4rorhojr" path="res://Vaticanus-G3yVG.ttf" id="2_if8s4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_if8s4"]
+bg_color = Color(0.12941177, 0.1764706, 0.2509804, 1)
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xffyk"]
+bg_color = Color(0.49019608, 0.30588236, 0.34117648, 1)
+corner_detail = 1
+
+[sub_resource type="Animation" id="Animation_if8s4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Rect1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -360)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Rect2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 720)]
+}
+
+[sub_resource type="Animation" id="Animation_ql0ev"]
+resource_name = "eyes close"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Rect1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.25, 1),
+"update": 0,
+"values": [Vector2(0, -360), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Rect2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.25, 1.0000001),
+"update": 0,
+"values": [Vector2(0, 720), Vector2(0, 360)]
+}
+
+[sub_resource type="Animation" id="Animation_xffyk"]
+resource_name = "eyes open"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/Rect1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.25, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -360)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/Rect2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.25, 1.0000001),
+"update": 0,
+"values": [Vector2(0, 360), Vector2(0, 720)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xffyk"]
+_data = {
+&"RESET": SubResource("Animation_if8s4"),
+&"eyes close": SubResource("Animation_ql0ev"),
+&"eyes open": SubResource("Animation_xffyk")
+}
+
+[node name="Energy" type="Node2D" unique_id=1406194424]
+script = ExtResource("1_ql0ev")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=602086746]
+layer = 2
+
+[node name="TiredRect" type="ColorRect" parent="CanvasLayer" unique_id=1570542950]
+unique_name_in_owner = true
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3137255)
+
+[node name="Rect1" type="ColorRect" parent="CanvasLayer" unique_id=1713455411]
+offset_top = -360.0
+offset_right = 1280.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/Rect1" unique_id=798510919]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 304.0
+offset_right = 696.0
+offset_bottom = 343.0
+theme_override_colors/font_color = Color(0.49019608, 0.30588236, 0.34117648, 1)
+theme_override_fonts/font = ExtResource("2_if8s4")
+theme_override_font_sizes/font_size = 32
+text = "Sleeping"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Rect2" type="ColorRect" parent="CanvasLayer" unique_id=881422620]
+visibility_layer = 512
+offset_top = 720.0
+offset_right = 1280.0
+offset_bottom = 1080.0013
+color = Color(0, 0, 0, 1)
+
+[node name="EnergyBar" type="ProgressBar" parent="CanvasLayer/Rect2" unique_id=1678226515]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 456.0
+offset_top = 8.0
+offset_right = 824.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_if8s4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xffyk")
+show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=9924766]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_xffyk")

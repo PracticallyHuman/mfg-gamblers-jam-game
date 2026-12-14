@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dnvxkeu25ryfo"]
+
+[ext_resource type="Script" uid="uid://dd5wrcbp6tm8d" path="res://time.gd" id="1_5cvn0"]
+
+[node name="NightTime" type="Node2D" unique_id=1795606429]
+script = ExtResource("1_5cvn0")
+
+[node name="NightTimer" type="Timer" parent="." unique_id=1064306585]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="NightProgress" type="ProgressBar" parent="." unique_id=1378805270]
+unique_name_in_owner = true
+offset_left = 384.0
+offset_top = 16.0
+offset_right = 832.0
+offset_bottom = 43.0
+
+[node name="ClockTime" type="Label" parent="." unique_id=1898410654]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0

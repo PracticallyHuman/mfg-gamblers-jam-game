@@ -1,0 +1,406 @@
+[gd_scene format=3 uid="uid://b6ca41wpgr07y"]
+
+[ext_resource type="Script" uid="uid://7xlco5kww0gh" path="res://alarm.gd" id="1_j51db"]
+[ext_resource type="AudioStream" uid="uid://cqn247s7j0lxa" path="res://Fast Alarm.mp3" id="2_l2ivw"]
+[ext_resource type="AudioStream" uid="uid://dtqvhr3ryhqgo" path="res://Alarm.mp3" id="3_gbl36"]
+[ext_resource type="AudioStream" uid="uid://cuxkaa7wb2pcq" path="res://Door Open.mp3" id="4_gbl36"]
+[ext_resource type="Texture2D" uid="uid://0705ck1sxyln" path="res://Alarm Door1.webp" id="4_qj4gj"]
+[ext_resource type="AudioStream" uid="uid://cxf0xawm3hg1d" path="res://Door Close.mp3" id="5_qj4gj"]
+[ext_resource type="Texture2D" uid="uid://cqtxlu848yt3d" path="res://Alarm Door2.webp" id="5_wtmf1"]
+[ext_resource type="Texture2D" uid="uid://b1hoxxj6kx6ht" path="res://Alarm Door3.webp" id="6_3xrpc"]
+[ext_resource type="Texture2D" uid="uid://bgrws8clr6duk" path="res://Alarm Open Door1.webp" id="7_2kf73"]
+[ext_resource type="Texture2D" uid="uid://dok54hdpmsxr8" path="res://Alarm Jumpscare1.webp" id="8_3xrpc"]
+[ext_resource type="Texture2D" uid="uid://d050clrtrafo2" path="res://Alarm Open Door2.webp" id="8_s3pk4"]
+[ext_resource type="Texture2D" uid="uid://dacidvvlixi8i" path="res://Alarm Jumpscare2.webp" id="9_2kf73"]
+[ext_resource type="Texture2D" uid="uid://c4yapqt5jcye4" path="res://Alarm Open Door3.webp" id="9_wxfaq"]
+[ext_resource type="Texture2D" uid="uid://c3e8b12phkcut" path="res://Alarm Jumpscare3.webp" id="10_s3pk4"]
+[ext_resource type="AudioStream" uid="uid://chgo5glbjjwrt" path="res://Jumpscare.mp3" id="15_2kf73"]
+
+[sub_resource type="Animation" id="Animation_wtmf1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"closed_door"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorClose:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:speed_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("DoorOpen:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CanvasLayer/AnimatedSprite2D:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CanvasLayer/AnimatedSprite2D:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("CanvasLayer/AnimatedSprite2D:speed_scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Jumpscare:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_3xrpc"]
+resource_name = "door closed"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"closed_door"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DoorClose:playing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:speed_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [10.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2kf73"]
+resource_name = "door opened"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"open_door"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(160, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("DoorOpen:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:speed_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [1.0, 3.0]
+}
+
+[sub_resource type="Animation" id="Animation_s3pk4"]
+resource_name = "jumpscare"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/AnimatedSprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 1),
+"transitions": PackedFloat32Array(0.5, 0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(18.892157, 18.892157, 18.892157, 1), Color(18.892157, 18.892157, 18.892157, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/AnimatedSprite2D:speed_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [10.0, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Jumpscare:playing")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s3pk4"]
+_data = {
+&"RESET": SubResource("Animation_wtmf1"),
+&"door closed": SubResource("Animation_3xrpc"),
+&"door opened": SubResource("Animation_2kf73"),
+&"jumpscare": SubResource("Animation_s3pk4")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdmul"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qj4gj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wtmf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_3xrpc")
+}],
+"loop": 1,
+"name": &"closed_door",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_2kf73")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s3pk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wxfaq")
+}],
+"loop": 1,
+"name": &"open_door",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdmul"]
+size = Vector2(944, 744)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yc8c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_3xrpc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2kf73")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_s3pk4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Alarm" type="Node2D" unique_id=712715538]
+script = ExtResource("1_j51db")
+
+[node name="PhaseTimer" type="Timer" parent="." unique_id=1909127379]
+wait_time = 15.0
+
+[node name="BufferTimer" type="Timer" parent="." unique_id=2065516330]
+wait_time = 1.5
+one_shot = true
+
+[node name="WatchTimer" type="Timer" parent="." unique_id=1607914153]
+one_shot = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=974240359]
+libraries/ = SubResource("AnimationLibrary_s3pk4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1658259107]
+visible = false
+texture_filter = 1
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_kdmul")
+animation = &"closed_door"
+frame_progress = 0.44541335
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1642494934]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1650329126]
+position = Vector2(168, -12)
+shape = SubResource("RectangleShape2D_kdmul")
+debug_color = Color(0.86640584, 0.3172829, 0.42519537, 0.41960785)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2133133221]
+layer = 7
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=556337300]
+visible = false
+texture_filter = 1
+position = Vector2(640, 360)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_2yc8c")
+frame = 2
+frame_progress = 0.1848789
+
+[node name="Alarm" type="AudioStreamPlayer" parent="." unique_id=486797184]
+stream = ExtResource("3_gbl36")
+
+[node name="FastAlarm" type="AudioStreamPlayer" parent="." unique_id=966030278]
+stream = ExtResource("2_l2ivw")
+
+[node name="DoorOpen" type="AudioStreamPlayer" parent="." unique_id=1898229176]
+stream = ExtResource("4_gbl36")
+
+[node name="DoorClose" type="AudioStreamPlayer" parent="." unique_id=672716253]
+stream = ExtResource("5_qj4gj")
+
+[node name="Jumpscare" type="AudioStreamPlayer" parent="." unique_id=310378204]
+stream = ExtResource("15_2kf73")
+volume_db = -10.0
+
+[connection signal="timeout" from="PhaseTimer" to="." method="_on_phase_timer_timeout"]
+[connection signal="timeout" from="BufferTimer" to="." method="_on_buffer_timer_timeout"]
+[connection signal="timeout" from="WatchTimer" to="." method="_on_watch_timer_timeout"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

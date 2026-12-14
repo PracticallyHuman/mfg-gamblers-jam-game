@@ -1,0 +1,313 @@
+[gd_scene format=3 uid="uid://bcv0vbw88ulq1"]
+
+[ext_resource type="Script" uid="uid://er4m4ejl8un2" path="res://figure_spawn.gd" id="1_a4pv7"]
+[ext_resource type="Texture2D" uid="uid://dr4qlo82nv36k" path="res://Figure Phase 1 #3.webp" id="1_gqce6"]
+[ext_resource type="Texture2D" uid="uid://dxg5uwfh6wux3" path="res://Figure Phase 1 #1.webp" id="2_a4pv7"]
+[ext_resource type="Texture2D" uid="uid://cubp5m4ucnfss" path="res://Figure Phase 1 #2.webp" id="3_mrkxy"]
+[ext_resource type="Texture2D" uid="uid://dv7q7lowbfu3" path="res://Figure Jumpscare #1.webp" id="6_xr35g"]
+[ext_resource type="Texture2D" uid="uid://udlgoyj4sjwo" path="res://Figure Jumpscare #2.webp" id="7_om4vi"]
+[ext_resource type="AudioStream" uid="uid://cmetfvcy3op0i" path="res://Figure Spawn.mp3" id="8_fssle"]
+[ext_resource type="Texture2D" uid="uid://bx03awsdwkmkt" path="res://Figure Jumpscare #3.webp" id="8_xdhs6"]
+[ext_resource type="AudioStream" uid="uid://cxovf5b2dryr7" path="res://Figure Hit.mp3" id="9_1644t"]
+[ext_resource type="AudioStream" uid="uid://chgo5glbjjwrt" path="res://Jumpscare.mp3" id="10_xgacs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdmul"]
+size = Vector2(592, 720)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2yc8c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_gqce6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_a4pv7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mrkxy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}]
+
+[sub_resource type="Animation" id="Animation_a4pv7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureAnimation:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FigureAnimation:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/JumpscareAnimation:speed_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/JumpscareAnimation:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/JumpscareAnimation:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_0885c"]
+resource_name = "jumpscare"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureAnimation:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.25, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/JumpscareAnimation:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 1),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [10.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/JumpscareAnimation:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 0.4, 1),
+"transitions": PackedFloat32Array(0.5, 0.5, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(18.892157, 18.892157, 18.892157, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/JumpscareAnimation:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_nrlte"]
+resource_name = "leave"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureAnimation:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(2.000001, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FigureAnimation:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [20.0]
+}
+
+[sub_resource type="Animation" id="Animation_mrkxy"]
+resource_name = "phase1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureAnimation:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FigureAnimation:speed_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [-20.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_mxr0q"]
+resource_name = "phase2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureAnimation:speed_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [1.0, 4.0]
+}
+
+[sub_resource type="Animation" id="Animation_3ycke"]
+resource_name = "phase3"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FigureAnimation:speed_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [4.0, 10.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mxr0q"]
+_data = {
+&"RESET": SubResource("Animation_a4pv7"),
+&"jumpscare": SubResource("Animation_0885c"),
+&"leave": SubResource("Animation_nrlte"),
+&"phase1": SubResource("Animation_mrkxy"),
+&"phase2": SubResource("Animation_mxr0q"),
+&"phase3": SubResource("Animation_3ycke")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kdmul"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_xr35g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_om4vi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_xdhs6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Figure" type="Node2D" unique_id=1727068431]
+script = ExtResource("1_a4pv7")
+
+[node name="PhaseTimer" type="Timer" parent="." unique_id=2075546949]
+wait_time = 7.5
+autostart = true
+
+[node name="LeaveTimer" type="Timer" parent="." unique_id=1897057538]
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2087298399]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1674808438]
+shape = SubResource("RectangleShape2D_kdmul")
+debug_color = Color(0.62463427, 0.35121775, 1, 0.41960785)
+
+[node name="FigureAnimation" type="AnimatedSprite2D" parent="." unique_id=1704070543]
+texture_filter = 1
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_2yc8c")
+animation = &"idle"
+frame_progress = 0.104812086
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=942045808]
+libraries/ = SubResource("AnimationLibrary_mxr0q")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=990999079]
+layer = 10
+
+[node name="JumpscareAnimation" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=1038488817]
+visible = false
+texture_filter = 1
+position = Vector2(640, 360)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_kdmul")
+frame_progress = 0.90896314
+
+[node name="FigureSpawn" type="AudioStreamPlayer" parent="." unique_id=1687720034]
+stream = ExtResource("8_fssle")
+volume_db = -30.0
+
+[node name="FigureHit" type="AudioStreamPlayer" parent="." unique_id=539800102]
+stream = ExtResource("9_1644t")
+volume_db = -30.0
+
+[node name="Jumpscare" type="AudioStreamPlayer" parent="." unique_id=304509635]
+stream = ExtResource("10_xgacs")
+volume_db = -10.0
+
+[connection signal="timeout" from="PhaseTimer" to="." method="_on_phase_timer_timeout"]
+[connection signal="timeout" from="LeaveTimer" to="." method="_on_leave_timer_timeout"]
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

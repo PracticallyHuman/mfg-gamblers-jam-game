@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dnvxkeu25ryfo"]
+
+[ext_resource type="Script" uid="uid://dd5wrcbp6tm8d" path="res://time.gd" id="1_5cvn0"]
+
+[node name="NightTime" type="Node2D" unique_id=1795606429]
+script = ExtResource("1_5cvn0")
+
+[node name="NightTimer" type="Timer" parent="." unique_id=1064306585]
+one_shot = true
+
+[connection signal="timeout" from="NightTimer" to="." method="_on_night_timer_timeout"]
